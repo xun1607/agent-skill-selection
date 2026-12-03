@@ -15,9 +15,9 @@ export function Sidebar() {
           className={screen === 'history' || screen === 'run' || screen === 'compare' ? 'nav-item active' : 'nav-item'}
           type="button"
           onClick={() => { setScreen('history'); setNotice('') }}
-        >History</button>
+        >Experiment History</button>
       </nav>
-      <p className="mock-label">Prototype · mock data</p>
+      <p className="mock-label">Pilot analysis · artifact data</p>
     </aside>
   )
 }

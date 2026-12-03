@@ -30,6 +30,10 @@ def test_detail_reads_trajectory_patch_and_official_report(tmp_path):
     assert detail["outcome"] == "resolved"
     assert detail["patch"].startswith("diff --git")
     assert detail["activity"][0]["returncode"] == 0
+    assert detail["modelRequests"] == 1
+    assert detail["totalTokens"] is None
+    assert detail["benchmarkVariant"] == "lite"
+    assert detail["revision"] is None
 
 
 def test_missing_grader_and_cost_stay_unknown(tmp_path):
@@ -38,6 +42,7 @@ def test_missing_grader_and_cost_stay_unknown(tmp_path):
     assert summary["cost"] is None
     assert summary["outcome"] is None
     assert summary["hasGraderReport"] is False
+    assert summary["totalTokens"] is None
 
 
 def test_run_id_cannot_escape_artifact_root(tmp_path):

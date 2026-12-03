@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 
 from .swebench import (
@@ -30,6 +31,16 @@ def _run(command: list[str], cwd: Path, log: Path) -> int:
         ).returncode
 
 
+def _last_log_message(log: Path) -> str | None:
+    try:
+        lines = [line.strip() for line in log.read_text(encoding="utf-8", errors="replace").splitlines() if line.strip()]
+    except OSError:
+        return None
+    if not lines:
+        return None
+    return re.sub(r"\x1b\[[0-?]*[ -/]*[@-~]", "", lines[-1])[-600:]
+
+
 def run_agent(run: Path) -> None:
     manifest = read_manifest(run)
     command = agent_command(run, manifest)
@@ -38,7 +49,13 @@ def run_agent(run: Path) -> None:
     try:
         summary = parse_trajectory(run / "trajectory.json")
     except (OSError, ValueError, json.JSONDecodeError) as error:
-        update_manifest(run, state="AGENT_FAILED", agent_returncode=returncode, error=str(error))
+        log_error = _last_log_message(run / "agent.log")
+        message = f"Agent exited with code {returncode} before writing a valid trajectory."
+        if log_error:
+            message += f" {log_error}"
+        else:
+            message += f" {error}"
+        update_manifest(run, state="AGENT_FAILED", agent_returncode=returncode, error=message)
         return
     submitted = returncode == 0 and summary["exit_status"] == "Submitted" and summary["patch_chars"]
     update_manifest(

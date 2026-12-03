@@ -5,8 +5,14 @@ export const benchmarks: Benchmark[] = [
     id: 'swebench-verified',
     name: 'SWE-bench Verified',
     split: 'test',
-    revision: 'mock-rev-verified-01',
+    revision: '78f471bf655a3137b2e8a75af1501690ec009ec3',
     tasks: [
+      {
+        id: 'pytest-dev__pytest-7236',
+        name: 'Pilot: skipped unittest tearDown under --pdb',
+        description: 'Kiểm tra lỗi unittest.TestCase.tearDown được gọi trên test bị skip khi dùng --pdb.',
+        grading: 'Pilot đã được chấm bằng SWE-bench evaluator 5.0.2; mở Experiment History để xem kết quả thật.',
+      },
       {
         id: 'django__django-13212',
         name: 'Validator error parameters',
@@ -25,7 +31,7 @@ export const benchmarks: Benchmark[] = [
     id: 'swebench-lite',
     name: 'SWE-bench Lite',
     split: 'dev',
-    revision: 'mock-rev-lite-01',
+    revision: 'Not loaded in this UI',
     tasks: [
       {
         id: 'marshmallow-code__marshmallow-1343',
@@ -45,23 +51,25 @@ export const agents: Record<string, AgentDefinition> = {
   },
   mini_swe_agent: {
     label: 'mini-SWE-agent',
-    model: 'openai/gpt-6-luna',
+    model: 'openai/gpt-5.4-mini',
     connection: 'Provider API ·••• 9134',
   },
 }
 
 export const initialDraft: Draft = {
-  name: 'Verified skill condition smoke',
+  name: 'Pilot pair 001 · Systematic Debugging',
+  objective: 'Quan sát skill thay đổi quy trình debugging của coding agent như thế nào.',
   benchmarkId: 'swebench-verified',
-  taskId: 'django__django-13212',
-  agent: 'codex_cli',
-  model: 'gpt-6-luna',
-  connection: 'ChatGPT connection ·••• 4821',
+  taskId: 'pytest-dev__pytest-7236',
+  agent: 'mini_swe_agent',
+  model: 'openai/gpt-5.4-mini',
+  connection: 'Provider API (configured outside this UI)',
   noSkill: true,
   fixedSkill: true,
-  skill: 'systematic-verification@1.0.0',
-  timeLimit: 600,
-  costLimit: 1,
+  skill: 'systematic-debugging',
+  timeLimit: 0,
+  costLimit: 3,
+  stepLimit: 250,
   repetitions: 1,
 }
 
@@ -92,7 +100,7 @@ export const seededRuns: MockRun[] = [
       name: 'Mini agent grading smoke',
       taskId: 'matplotlib__matplotlib-25960',
       agent: 'mini_swe_agent',
-      model: 'openai/gpt-6-luna',
+      model: 'openai/gpt-5.4-mini',
       connection: 'Provider API ·••• 9134',
       fixedSkill: false,
       skill: '',

@@ -39,8 +39,8 @@ def load_tasks(path: Path) -> list[dict]:
 
 def create_run(root: Path, task: dict, model: str, mini_root: Path, cost_limit: float,
                skill_config: Path | None = None) -> Path:
-    if not (0 < cost_limit <= 5):
-        raise ValueError("cost limit must be between 0 and 5 USD")
+    if cost_limit <= 0:
+        raise ValueError("cost limit must be greater than 0 USD")
     mini_root = mini_root.resolve()
     if not (mini_root / ".venv/Scripts/mini-extra.exe").is_file() or not (mini_root / ".venv/Scripts/python.exe").is_file():
         raise ValueError("mini-SWE-agent virtual environment was not found")

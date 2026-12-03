@@ -96,6 +96,38 @@ def _condition(manifest: dict[str, Any]) -> str | None:
     return Path(str(skill)).name if skill else "No skill overlay"
 
 
+def _agent(manifest: dict[str, Any]) -> str | None:
+    if manifest.get("agent"):
+        return str(manifest["agent"])
+    runner = manifest.get("runner")
+    if isinstance(runner, dict) and runner.get("name"):
+        return str(runner["name"])
+    command = manifest.get("agent_command")
+    if isinstance(command, list) and command:
+        executable = Path(str(command[0])).stem.lower()
+        if executable == "mini-extra" or "swebench-single" in command:
+            return "mini-SWE-agent"
+    return None
+
+
+def _number(value: Any) -> int | float | None:
+    return value if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def _usage(stats: dict[str, Any]) -> dict[str, int | float | None]:
+    input_tokens = _number(stats.get("input_tokens"))
+    output_tokens = _number(stats.get("output_tokens"))
+    total_tokens = _number(stats.get("total_tokens"))
+    if total_tokens is None and input_tokens is not None and output_tokens is not None:
+        total_tokens = input_tokens + output_tokens
+    return {
+        "modelRequests": _number(stats.get("api_calls")),
+        "inputTokens": input_tokens,
+        "outputTokens": output_tokens,
+        "totalTokens": total_tokens,
+    }
+
+
 def run_summary(run: Path) -> dict[str, Any]:
     manifest = read_manifest(run)
     report_exists = _report_path(run, manifest) is not None
@@ -111,13 +143,17 @@ def run_summary(run: Path) -> dict[str, Any]:
         "instanceId": task.get("instance_id"),
         "taskDescription": task.get("description"),
         "benchmark": "SWE-bench",
+        "benchmarkVariant": task.get("subset"),
         "split": task.get("split"),
-        "revision": task.get("subset"),
-        "agent": "mini-SWE-agent",
+        "revision": task.get("revision") or task.get("base_commit"),
+        "agent": _agent(manifest),
         "model": manifest.get("model"),
         "condition": _condition(manifest),
         "costLimit": manifest.get("cost_limit"),
+        "requestedTimeLimitSeconds": manifest.get("requested_time_limit_seconds"),
+        "timeLimitEnforced": False,
         "cost": trajectory_summary.get("cost"),
+        **_usage(trajectory_summary),
         "elapsedSeconds": _elapsed_seconds(manifest),
         "hasTrajectory": (run / "trajectory.json").is_file(),
         "hasPatch": bool(trajectory_summary.get("patch")),
@@ -129,9 +165,14 @@ def run_detail(run: Path) -> dict[str, Any]:
     manifest = read_manifest(run)
     summary = run_summary(run)
     trajectory = run / "trajectory.json"
-    parsed = parse_trajectory(trajectory) if trajectory.is_file() else {}
-    steps = trajectory_steps(trajectory) if trajectory.is_file() else []
+    try:
+        parsed = parse_trajectory(trajectory) if trajectory.is_file() else {}
+        steps = trajectory_steps(trajectory) if trajectory.is_file() else []
+    except (OSError, ValueError, json.JSONDecodeError):
+        parsed, steps = {}, []
     report = _report(run, manifest)
+    trajectory_value = _read_json(trajectory) if trajectory.is_file() else None
+    model_stats = ((trajectory_value or {}).get("info") or {}).get("model_stats") or {}
     activity = []
     for step in steps:
         content = str(step.get("content") or "")
@@ -151,6 +192,7 @@ def run_detail(run: Path) -> dict[str, Any]:
         **summary,
         "outcome": _outcome(manifest, report),
         "cost": parsed.get("cost") if "cost" in parsed else summary.get("cost"),
+        **_usage(model_stats if isinstance(model_stats, dict) else {}),
         "activity": activity,
         "patch": _redact(str(parsed.get("patch"))) if parsed.get("patch") else None,
         "trajectorySummary": {key: parsed.get(key) for key in ("exit_status", "api_calls", "cost", "commands", "failed_commands", "test_commands", "messages")},

@@ -57,6 +57,23 @@ Hoặc cài dạng editable: `pip install -e ".[dev]"`, sau đó dùng lệnh `s
 
 ## Local experiment console
 
+### React pilot research view
+
+The React/Vite console reads the completed `pair_001_retry1` pilot through the local Python API. It groups Control and Treatment in **Experiment History** and provides Overview, manual Phase Analysis, manual Skill Adherence, Trajectory Viewer, and Artifacts tabs. No model call is made to inspect this pilot.
+
+```powershell
+Set-Location 'D:\PROJECT_GIT\agent_skill_selection'
+powershell -ExecutionPolicy Bypass -File .\scripts\start_console_ui.ps1
+```
+
+Open the Vite URL printed by the command (usually `http://127.0.0.1:5173/`; Vite may choose another port if it is occupied). The API listens on `127.0.0.1:8765`; `http://127.0.0.1:8765/api/health` should return a JSON health response. A 502 in History means the Vite proxy cannot reach that API. Starting the React dev server alone does not start the API.
+
+For the pilot video: open **Experiment History** → **Pilot pair 001** → compare Overview → click Control/Treatment phases → open linked trajectory messages → filter Skill Adherence and open evidence → inspect system message `[0]` and Artifacts. New Experiment shows the retained pilot configuration as a review flow; opening that pilot does not launch another run. The separate local launch adapter currently supports one No Skill run at a time; Fixed Skill launch and new paired runs are disabled in the UI.
+
+The pilot reader is read-only over `artifacts/pilot/pair_001_retry1/`; manual phase and instruction annotations are stored separately in `src/pilot/annotations/pair_001_retry1.json`. They are explicitly preliminary, and Control instruction adherence has not been assessed. Artifact JSON/text downloads are redacted by the API. The retained skill ZIP is available as-is.
+
+### Streamlit console
+
 The Streamlit console provides a read-only view of the pinned skill inventory and a two-stage runner for the curated
 SWE-bench tasks. Stage 1 runs mini-SWE-agent and can incur model API cost. Stage 2 converts a submitted trajectory to
 a prediction, runs the local Docker evaluator, and shows the report and `test_output.txt` tail.

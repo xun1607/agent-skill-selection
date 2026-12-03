@@ -2,21 +2,25 @@ import { benchmarks } from '../mocks/data'
 import type { ActivityEvent, MockRun, RunScenario } from './types'
 
 export const runScenarioLabels: Record<RunScenario, string> = {
+  configured: 'Configured',
   running: 'Agent running',
   grading: 'Official grading',
   resolved: 'Resolved',
   unresolved: 'Unresolved',
   'grader-error': 'Grader error',
+  'launch-error': 'Launch error',
   'infra-error': 'Infrastructure error',
   unknown: 'Outcome unknown',
 }
 
 export const runScenarioDetails: Record<RunScenario, { elapsed: number; cost: number | null; updated: string }> = {
+  configured: { elapsed: 0, cost: null, updated: '—' },
   running: { elapsed: 184, cost: 0.18, updated: '10:24:18' },
   grading: { elapsed: 425, cost: 0.43, updated: '10:28:21' },
   resolved: { elapsed: 511, cost: 0.46, updated: '10:29:47' },
   unresolved: { elapsed: 498, cost: 0.41, updated: '10:29:34' },
   'grader-error': { elapsed: 472, cost: 0.39, updated: '10:29:08' },
+  'launch-error': { elapsed: 0, cost: null, updated: '—' },
   'infra-error': { elapsed: 12, cost: null, updated: '10:21:12' },
   unknown: { elapsed: 0, cost: null, updated: '—' },
 }

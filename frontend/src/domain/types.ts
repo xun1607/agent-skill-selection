@@ -1,6 +1,6 @@
-export type Screen = 'configure' | 'review' | 'run' | 'history' | 'compare'
+export type Screen = 'configure' | 'review' | 'run' | 'history' | 'compare' | 'experiment'
 export type Scenario = 'T01' | 'T02' | 'T03'
-export type RunScenario = 'running' | 'grading' | 'resolved' | 'unresolved' | 'grader-error' | 'infra-error' | 'unknown'
+export type RunScenario = 'configured' | 'running' | 'grading' | 'resolved' | 'unresolved' | 'grader-error' | 'launch-error' | 'infra-error' | 'unknown'
 export type RunTab = 'activity' | 'changes' | 'evaluation' | 'config'
 
 export type Task = {
@@ -20,6 +20,7 @@ export type Benchmark = {
 
 export type Draft = {
   name: string
+  objective: string
   benchmarkId: string
   taskId: string
   agent: string
@@ -30,6 +31,7 @@ export type Draft = {
   skill: string
   timeLimit: number
   costLimit: number
+  stepLimit: number
   repetitions: number
 }
 
@@ -52,9 +54,9 @@ export type SavedDraft = {
 export type HistoryFilters = {
   query: string
   model: string
+  agent: string
   condition: string
-  stage: string
-  result: string
+  task: string
 }
 
 export type ActivityEvent = {
@@ -82,13 +84,20 @@ export type ArtifactRunSummary = {
   instanceId: string | null
   taskDescription: string | null
   benchmark: string | null
+  benchmarkVariant: string | null
   split: string | null
   revision: string | null
   agent: string | null
   model: string | null
   condition: string | null
   costLimit: number | null
+  requestedTimeLimitSeconds: number | null
+  timeLimitEnforced: boolean
   cost: number | null
+  modelRequests: number | null
+  inputTokens: number | null
+  outputTokens: number | null
+  totalTokens: number | null
   elapsedSeconds: number | null
   hasTrajectory: boolean
   hasPatch: boolean
