@@ -1,0 +1,13 @@
+# Use identically in both pilot arms; disposable runner preflight passed.
+# Keep ancestors of base_commit; remove refs/reflogs and unreachable post-base objects.
+run:
+  env_startup_command: |-
+    set -euo pipefail
+    git -C /testbed reset --hard {{ base_commit }} >/dev/null
+    git -C /testbed checkout --detach {{ base_commit }} >/dev/null
+    git -C /testbed for-each-ref --format='delete %(refname)' | git -C /testbed update-ref --stdin
+    git -C /testbed reflog expire --expire=now --expire-unreachable=now --all
+    rm -f "$(git -C /testbed rev-parse --git-path ORIG_HEAD)"
+    git -C /testbed gc --prune=now --quiet
+    test "$(git -C /testbed rev-parse HEAD)" = "{{ base_commit }}"
+    test -z "$(git -C /testbed status --porcelain)"
