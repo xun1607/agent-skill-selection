@@ -1,0 +1,222 @@
+{
+  "schema": "gr2.calibration.static-skill-review.v1",
+  "date": "2026-10-29",
+  "skills": [
+    {
+      "candidate_id": "C01",
+      "name": "systematic-debugging",
+      "scope": "STATIC_REVIEW_ONLY_NOT_APPROVAL_OR_PROVISIONING",
+      "source_commit": "b739a8af570e10a95898f2bdf6cec97467fa6c12",
+      "package_ref": "data/processed/registry/packages/obra-superpowers/systematic-debugging/c993e03ce83d63b2db9835d3814fdf70a81b04340ab182b5d781fdab3a8871d9",
+      "revision_id": "sha256:c993e03ce83d63b2db9835d3814fdf70a81b04340ab182b5d781fdab3a8871d9",
+      "registry_manifest_matches": true,
+      "package_hash_matches_registry": true,
+      "package_hash_matches_poc_review": true,
+      "source_commit_matches_poc_review": true,
+      "skill_md_hash_matches_candidate_csv": true,
+      "all_files_match_pinned_raw_source": true,
+      "resources": [
+        {
+          "path": "CREATION-LOG.md",
+          "sha256": "sha256:c24733a5b1821bd6bed1fc950261f0b9f4e90097e0bbb96459d8179713730789",
+          "size_bytes": 4257,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "sha256:51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+          "size_bytes": 9530,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "condition-based-waiting-example.ts",
+          "sha256": "sha256:40ae5ebe497fdf310200e43fe986552546d0a22837c0d39e855db1cfd33eb88e",
+          "size_bytes": 5054,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": true
+        },
+        {
+          "path": "condition-based-waiting.md",
+          "sha256": "sha256:e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+          "size_bytes": 3516,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "defense-in-depth.md",
+          "sha256": "sha256:1e175fb86fc357e58c6aebf5441e481e1b7868b4380c0456b63a17eefbd18ba7",
+          "size_bytes": 3650,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "find-polluter.sh",
+          "sha256": "sha256:dd7b8f13c4cc2a24b33ff87b18da9248f3e1c80a085c3316224f69ff0fa5c43c",
+          "size_bytes": 1986,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": true
+        },
+        {
+          "path": "root-cause-tracing.md",
+          "sha256": "sha256:75b933b6a8c40bdb2031b10f21654395b56ec6ab6bc7b018c18d3fe57aeb7fb8",
+          "size_bytes": 5321,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "test-academic.md",
+          "sha256": "sha256:fe2ba480d78ac0d686dc025f41c2a32a43d642bf533f91b0c6053a04d35d6486",
+          "size_bytes": 653,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "test-pressure-1.md",
+          "sha256": "sha256:0b6a915db0054577819834c79be9eb614e97bddba10d73768e1fbe91cfed048a",
+          "size_bytes": 1900,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "test-pressure-2.md",
+          "sha256": "sha256:b2030aeffba07050e8ad573ddf87486457c4a016a786bb326235bebd856f2016",
+          "size_bytes": 2283,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        },
+        {
+          "path": "test-pressure-3.md",
+          "sha256": "sha256:96b50a52e2c7989c9cf20fb752c47c1e9a3a70dc362f8f7989f8f5b64dac7708",
+          "size_bytes": 2692,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        }
+      ],
+      "symlinks_observed": false,
+      "relative_closure_checks": [
+        {
+          "path": "root-cause-tracing.md",
+          "exists_in_package": true
+        },
+        {
+          "path": "defense-in-depth.md",
+          "exists_in_package": true
+        },
+        {
+          "path": "condition-based-waiting.md",
+          "exists_in_package": true
+        },
+        {
+          "path": "find-polluter.sh",
+          "exists_in_package": true
+        },
+        {
+          "path": "condition-based-waiting-example.ts",
+          "exists_in_package": true
+        }
+      ],
+      "referenced_skills": [
+        "test-driven-development",
+        "verification-before-completion"
+      ],
+      "referenced_skills_outside_requested_pair": [
+        "test-driven-development"
+      ],
+      "license": {
+        "spdx": "MIT",
+        "evidence_path": "data/raw/skill_sources/obra-superpowers/b739a8af570e10a95898f2bdf6cec97467fa6c12/repository/LICENSE",
+        "sha256": "sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "notice_location": "source repository root; loader copies separately as UPSTREAM-LICENSE.txt",
+        "copied_or_executed_in_this_review": false
+      },
+      "loader_compatibility": {
+        "review_allowlist_matches": true,
+        "supports_exact_pair_by_static_code": true,
+        "hardcoded_selection_limit": 2,
+        "native_skill_loading_verified": false,
+        "workspace_isolation_for_mini": "NOT_OS_SANDBOX",
+        "prepare_or_validate_prepared_executed": false
+      },
+      "permission_review": {
+        "code_and_development_tests_read_write": "Only authorized task workspace",
+        "test_commands": "Only isolated task environment; no external verifier assertion changes",
+        "network": "Not required by core guidance; task/test command egress UNKNOWN",
+        "credentials": "No credentials authorized; examples are not permissions",
+        "subagents": "Not authorized or enabled",
+        "skill_script_execution": "Not authorized in this calibration",
+        "skill_provisioning": "Not authorized in this calibration"
+      },
+      "runtime_verified": false,
+      "registry_status_unchanged": "needs_review",
+      "findings": [
+        "Package-local referenced documents and examples present and byte-identical to raw source.",
+        "Main skill refers to test-driven-development outside requested pair; strict cross-skill closure is incomplete.",
+        "find-polluter.sh uses Bash/find/sort/wc/tr/npm; loops tests sequentially and suppresses npm test output/failures with || true; script exit is not a test-success oracle.",
+        "Shell loop splits filenames on whitespace; filenames with spaces need runtime review.",
+        "SymPy Python task and native cmd.exe do not satisfy Bash/npm helper assumptions.",
+        "Main skill contains environment/signing/keychain examples; do not grant secret/keychain/host access from examples.",
+        "Pressure/academic fixtures are packaged content and must not become the trial task."
+      ]
+    },
+    {
+      "candidate_id": "C03",
+      "name": "verification-before-completion",
+      "scope": "STATIC_REVIEW_ONLY_NOT_APPROVAL_OR_PROVISIONING",
+      "source_commit": "b739a8af570e10a95898f2bdf6cec97467fa6c12",
+      "package_ref": "data/processed/registry/packages/obra-superpowers/verification-before-completion/5eeb7d00c1d12c39155f4452da37a7ed354d69d5b2b250412f9dcdb39578bcf6",
+      "revision_id": "sha256:5eeb7d00c1d12c39155f4452da37a7ed354d69d5b2b250412f9dcdb39578bcf6",
+      "registry_manifest_matches": true,
+      "package_hash_matches_registry": true,
+      "package_hash_matches_poc_review": true,
+      "source_commit_matches_poc_review": true,
+      "skill_md_hash_matches_candidate_csv": true,
+      "all_files_match_pinned_raw_source": true,
+      "resources": [
+        {
+          "path": "SKILL.md",
+          "sha256": "sha256:2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+          "size_bytes": 3646,
+          "matches_pinned_raw_source": true,
+          "executable_candidate": false
+        }
+      ],
+      "symlinks_observed": false,
+      "relative_closure_checks": [],
+      "referenced_skills": [],
+      "referenced_skills_outside_requested_pair": [],
+      "license": {
+        "spdx": "MIT",
+        "evidence_path": "data/raw/skill_sources/obra-superpowers/b739a8af570e10a95898f2bdf6cec97467fa6c12/repository/LICENSE",
+        "sha256": "sha256:a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+        "notice_location": "source repository root; loader copies separately as UPSTREAM-LICENSE.txt",
+        "copied_or_executed_in_this_review": false
+      },
+      "loader_compatibility": {
+        "review_allowlist_matches": true,
+        "supports_exact_pair_by_static_code": true,
+        "hardcoded_selection_limit": 2,
+        "native_skill_loading_verified": false,
+        "workspace_isolation_for_mini": "NOT_OS_SANDBOX",
+        "prepare_or_validate_prepared_executed": false
+      },
+      "permission_review": {
+        "code_and_development_tests_read_write": "Only authorized task workspace",
+        "test_commands": "Only isolated task environment; no external verifier assertion changes",
+        "network": "Not required by core guidance; task/test command egress UNKNOWN",
+        "credentials": "No credentials authorized; examples are not permissions",
+        "subagents": "Not authorized or enabled",
+        "skill_script_execution": "Not authorized in this calibration",
+        "skill_provisioning": "Not authorized in this calibration"
+      },
+      "runtime_verified": false,
+      "registry_status_unchanged": "needs_review",
+      "findings": [
+        "Single SKILL.md; no bundled scripts or unresolved package-relative files observed.",
+        "Actual verification commands depend on task; statements about completion are instruction content, not a grading rubric.",
+        "Static compatibility with existing PoC loader does not validate native skill discovery or runtime adherence."
+      ]
+    }
+  ]
+}

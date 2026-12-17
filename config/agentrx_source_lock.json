@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/microsoft/AgentRx",
+  "commit": "7a18c79708e7671be15124460f4f7296107c2a55",
+  "files": {
+    "agentrx/invariants/checker.py": "581b4b8c0b88e037af670b02a79316fe53cd52b208bba513e7003bb90023187d",
+    "agentrx/invariants/static_invariant_generator.py": "3b716cb61c8da721c773af0f4af56170feb1502b9bbb98c71edede94a9636ec9",
+    "agentrx/ir/trajectory_ir.py": "33be80ec7e22b6c6b269989f37325a1e2ab440faa751b28fd5daee2bd2b4679a",
+    "LICENSE.txt": "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
+  }
+}

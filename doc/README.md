@@ -5,4 +5,5 @@ Tóm tắt công việc theo ngày và theo tuần, dùng cho báo cáo hàng tu
 | Thư mục | Nội dung |
 |---|---|
 | `nhat-ky/` | Mỗi ngày làm việc một tệp `YYYY-MM-DD.md`: đã làm gì, kết quả chính, việc tiếp theo |
-| `tuan/` | Tổng kết mỗi tuần `tuan-NN.md`: sản phẩm chạy được, số liệu, so với tuần trước |
+| [Tổng kết cũ](../archive/doc/tuan/) | Báo cáo các tuần của hướng nghiên cứu trước |
+| [Phạm vi hiện tại](../docs/RESEARCH_SCOPE.md) | Mục tiêu, kết quả và kế hoạch kiểm chứng |

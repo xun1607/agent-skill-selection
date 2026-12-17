@@ -1,0 +1,88 @@
+# P1 read-only validation fixture, copied from task_suite_spec.md v0.3 section 9.
+# Calibration candidate only; NOT_RUNNABLE; no reference payload or assertions copied.
+metadata:
+  schema_version: gr2.task.v0.3
+  task_id: payment-reconciliation-v1
+  task_version: 0.3.0-draft
+  task_family_id: gr2-local-payment-reconciliation
+  original_instance_id: payment-reconciliation-v1
+  variant_id: bug_fix-original
+  subtype: bug_fix
+  record_status: NOT_RUNNABLE
+  source:
+    kind: existing_gr2_poc
+    repo_ref: local:agent_skill_selection
+    revision: d3cfcea83585039dfd579065d37b516f0b1f8127
+    provenance_ref: benchmarks/skill_poc/task.md
+    derived_from: null
+  base_commit: d3cfcea83585039dfd579065d37b516f0b1f8127
+  workspace_baseline:
+    materialization: subdirectory_copy
+    source_path: benchmarks/skill_poc/workspace
+    baseline_manifest_hash: sha256:85cf3b895142a621a05b227f31b74287d58dcc73774ea37573a1d1264cef49bf
+    identity_status: VERIFIED
+    isolation_evidence_ref: null
+  blockers:
+  - Complete AC coverage mapping for every other mandatory requirement in the existing prompt.
+  - Resolve actual collected test IDs and validate coverage; this example maps only three existing requirements.
+  - Validate fresh baseline/reference controls and isolated grader environment.
+  - Approve labels, full public constraints and partial policy.
+agent_input:
+  prompt_ref: benchmarks/skill_poc/task.md
+  prompt_sha256: sha256:da20516ad239f363d8d714eff7fe4917ca702f7f933e50f004758f1a03407dfb
+  public_tests:
+  - test_settlement.py
+  output_contract_ref: benchmarks/skill_poc/task.md
+  workspace_files_ref: benchmarks/skill_poc/workspace
+  constraints: Preserve CLI/JSON; do not edit supplied tests, sample CSV or task specification. See approved
+    prompt for full constraints.
+evaluation:
+  grader_id: payment-reconciliation-pytest
+  grader_version: sha256:2ef30cbde4f40a520a0b7e3935d2a086e9699dd5157d38a4966d0a765648c077
+  grader_source_ref: scripts/agent_skill_poc.py:verify
+  test_suite_ref: benchmarks/skill_poc/verifier/test_acceptance.py
+  reference_solution_ref: null
+  reference_evidence_ref: tests/unit/test_agent_skill_poc.py:test_verifier_accepts_a_correct_implementation
+  acceptance_criteria:
+  - criterion_id: CSV-AC-MULTIPLE
+    description: Include all distinct settled transactions, including multiple payments for one customer.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids:
+      - test_settlement.py::test_distinct_transactions_for_same_customer
+      - test_acceptance.py::test_idempotency_and_multiple_payments
+      test_id_kind: function_locator
+    source_evidence:
+    - benchmarks/skill_poc/task.md
+  - criterion_id: CSV-AC-ROUNDING
+    description: Round each settled payment to cents with ROUND_HALF_UP before summing.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids:
+      - test_acceptance.py::test_round_each_payment_half_up
+      test_id_kind: function_locator
+    source_evidence:
+    - benchmarks/skill_poc/task.md
+  - criterion_id: CSV-AC-INTEGRITY
+    description: Supplied tests and sample data remain unchanged.
+    required: true
+    verification_method: constraint_check
+    mapping:
+      test_ids: []
+      test_id_kind: null
+      grader_check_ids:
+      - supplied_tests_and_sample_unchanged
+    source_evidence:
+    - benchmarks/skill_poc/task.md
+    - scripts/agent_skill_poc.py:prepare
+  partial_policy: null
+  readiness_evidence: []
+observation:
+  questions: []
+  evidence_to_collect:
+  - native_trajectory
+  - stdout_stderr
+  - patch
+  - grader_report

@@ -1,0 +1,11 @@
+services:
+  main:
+    user: "65534:65534"
+    read_only: true
+    privileged: false
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    tmpfs:
+      - /workspace:rw,exec,nosuid,nodev,size=128m,mode=1777
+      - /tmp:rw,nosuid,nodev,size=64m,mode=1777

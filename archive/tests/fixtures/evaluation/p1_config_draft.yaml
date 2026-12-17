@@ -1,0 +1,14 @@
+# P1 draft config from harness_architecture.md v0.1; validation never authorizes execution.
+schema_version: gr2.experiment.v0.1
+phase: calibration                  # calibration / smoke / pilot / expansion
+task_refs: []                       # approved local paths + task hash/version
+backend: null                      # harbor / isolated_existing; chưa chốt backend
+agent: codex_cli
+model_requested: gpt-6-luna
+auth_mode: chatgpt                  # metadata, không credential/token path
+reasoning_requested: null           # UNKNOWN/chưa chốt, không tự lấy client default làm observed
+skill_mode: no_external_skill
+repetitions: 1                     # minh họa config, không authorize chạy một trial
+seed: null                         # nếu provider/agent không hỗ trợ thì unavailable
+budgets: {wall_seconds: null, steps: null, tokens: null, cost_usd: null}
+authorization_ref: null             # cần trước model smoke; không dùng null như approved

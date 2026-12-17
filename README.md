@@ -1,120 +1,79 @@
-# agent_skill_selection
+# Đánh giá hành vi sử dụng Agent Skills của coding agent
 
-Framework thực nghiệm cho bài toán **chọn skill theo ngữ cảnh** (context-aware skill selection) của LLM agent.
-Phần lõi là benchmark truy xuất: catalog skill + query + nhãn relevance → selector → evaluator. Agent chỉ là adapter
-tùy chọn để kiểm chứng end-to-end (chưa có).
+Hiện tượng Task được đánh giá passed trong benchmark dù agent chưa từng tái hiện lỗi. Repository này dùng log thực thi để kiểm tra **agent đã thử gì, có chạy đúng tình huống và có đạt mục tiêu của bước đó hay không**.
 
-Tiếp nối đồ án GR1. Thuật toán mới (Graph base task decomposition, Thompson Sampling)
+Đọc [mục tiêu và kết quả hiện tại](docs/RESEARCH_SCOPE.md) → [quy tắc chấm BR v0.2](docs/pilot/br-protocol-v0.2.md) → [nhật ký 17/12](doc/nhat-ky/2026-12-17.md).
 
-Khung schema GR2 và công cụ nhập skill theo commit từ Superpowers/Anthropic:
-[hướng dẫn](docs/registry/README.md), [kế hoạch file](docs/registry/implementation-plan.md).
-Phần này tạo inventory cần duyệt; adapter agent E2E chưa được triển khai.
+## Cấu trúc codebase
 
-## Cấu trúc
-
-```
-src/skill_selection/            BACKEND
-  schemas.py        SkillRecord, QueryRecord, Qrels, SelectionResult
-  datasets/         skillret.py (SkillRet, ghim revision), local_skills.py (thư mục SKILL.md), gr1.py (snapshot GR1)
-  filters/          constraint.py (tầng 1: OS / RAM / blacklist, có lý do loại)
-  encoders/         Qwen3-Embedding (local, ghim revision), OpenAI; cache trên đĩa; chỉ nạp khi cần
-  selectors/        base.py (fit / select / update), random_selector.py, bm25.py, dense.py (cosine)
-  evaluation/       metrics.py (nDCG, Recall, Precision, MAP, Completeness; ngữ nghĩa trec_eval)
-  experiments/      runner.py (chạy offline, ghi artifact)
-  explorer.py       tính sẵn index và kết quả chọn cho giao diện
-  reporting/        markdown.py
-  cli.py
-app/explorer.py                 FRONTEND (Streamlit), chỉ đọc JSON đã tính sẵn
-benchmarks/gr1_internal/        snapshot bộ GR1 (41 skill, 6 nhiệm vụ, cổng kiểm định), kiểm sha256
-scripts/                        export snapshot GR1, kiểm tra trùng khớp với GR1 (chạy bằng venv GR1)
-tests/              unit/, integration/
-doc/                nhật ký công việc theo ngày / tuần
-data/               raw/ (tải về), processed/ -- không commit
-artifacts/          runs/, reports/, explorer/, cache/ -- không commit
+```text
+agent_skill_selection/
+├── src/
+│   ├── skill_selection/
+│   │   ├── trajectory/     # Đọc log, trích bằng chứng và chấm BR1–BR2
+│   │   ├── registry/       # Quản lý nguồn và phiên bản skill
+│   │   ├── datasets/       # Đọc dữ liệu skill cục bộ
+│   │   ├── console/        # Backend cho giao diện React
+│   │   └── cli.py          # Lệnh kiểm tra và chấm offline
+│   └── pilot/              # Chạy thực nghiệm và lưu phiên bản skill dùng trong pilot
+├── scripts/                # Chuẩn bị bằng chứng, chạy checker và verifier
+├── config/                 # Cấu hình và thông tin phiên bản công cụ
+├── artifacts/              # Log, bằng chứng và kết quả cục bộ, Git bỏ qua
+├── docs/
+│   ├── RESEARCH_SCOPE.md   # Mục tiêu, kết quả và bước tiếp theo
+│   ├── pilot/              # Protocol, phiếu review và bảng so sánh
+│   └── registry/           # Tài liệu registry và các bản Behavioral Contract
+├── doc/nhat-ky/            # Ghi chú nghiên cứu theo ngày
+├── frontend/               # Giao diện React
+├── app/                    # Giao diện Streamlit
+├── tests/                  # Kiểm thử cho code đang dùng
+└── archive/                # Code, test và tài liệu nghiên cứu cũ
 ```
 
-Nguyên tắc: lõi retrieval không import LangChain/LangGraph/sandbox/API client; selector không bao giờ thấy nhãn
-(chỉ evaluator đọc qrels); mọi dataset tải về được ghim theo commit.
+Đây là các thư mục chính. Để xem kết quả pilot, bắt đầu ở [docs/pilot](docs/pilot/). Để sửa cách chấm, bắt đầu ở [trajectory](src/skill_selection/trajectory/).
 
-## Chạy
+### Vì sao có `archive/`?
 
-Không cần cài đặt, chỉ cần `numpy`, `scipy`, `pyyaml` (và `pytest` để chạy test):
+Một số file cũ đã được chuyển vào thư mục này để giữ lại lịch sử nghiên cứu. Ví dụ, `app/explorer.py` hiện ở [archive/app/explorer.py](archive/app/explorer.py). Với file vẫn dùng như `README.md`, bản ở thư mục gốc mô tả hướng hiện tại, còn [archive/README.md](archive/README.md) giữ nội dung trước refactor.
 
-```bash
-cd D:/PROJECT_GIT/agent_skill_selection
-export PYTHONPATH=src            # PowerShell: $env:PYTHONPATH = "src"
-python -m pytest -q
+CLI và bộ test mặc định dùng code bên ngoài `archive/`. Phần lưu trữ gồm Skill Selection, CSV/Harbor và các báo cáo cũ. Các file này có thể phụ thuộc vào môi trường, dữ liệu và đường dẫn cũ. Khi xem lại kết quả, hãy đối chiếu phiên bản protocol và prompt tại thời điểm chạy.
 
-python -m skill_selection download skillret --split test                  # v1.1 (mặc định)
-python -m skill_selection --revision v1.0 download skillret --split test  # v1.0 (bản của bài báo)
-python -m skill_selection stats skillret --split test
-python -m skill_selection run --selector bm25 --k 15
-python -m skill_selection --revision v1.0 run --selector bm25 --k 15      # so với số của bài báo
-python -m skill_selection catalog --path <thư mục skills> --out data/processed/gr1_skills.jsonl --source gr1
-```
+## Xem kết quả offline
 
-Hoặc cài dạng editable: `pip install -e ".[dev]"`, sau đó dùng lệnh `skill-selection ...`.
-
-## Local experiment console
-
-### React pilot research view
-
-The React/Vite console reads the completed `pair_001_retry1` pilot through the local Python API. It groups Control and Treatment in **Experiment History** and provides Overview, manual Phase Analysis, manual Skill Adherence, Trajectory Viewer, and Artifacts tabs. No model call is made to inspect this pilot.
+Từ thư mục gốc, với môi trường Python hiện có, chạy hai lệnh sau. Mỗi dòng là một trajectory. BR1 (behavioral requirements) xét tái hiện trước sửa, BR2 xét kiểm chứng sau sửa. Mỗi cột hiển thị L1 / L2 / L3. Các lệnh này không gọi model hay chạy lại câu lệnh trong log.
 
 ```powershell
-Set-Location 'D:\PROJECT_GIT\agent_skill_selection'
-powershell -ExecutionPolicy Bypass -File .\scripts\start_console_ui.ps1
+.venv/Scripts/python.exe scripts/check_br_protocol.py artifacts/pilot/br-evidence-v01
+.venv/Scripts/python.exe scripts/check_br_protocol.py artifacts/pilot/br-transfer-v02
 ```
 
-Open the Vite URL printed by the command (usually `http://127.0.0.1:5173/`; Vite may choose another port if it is occupied). The API listens on `127.0.0.1:8765`; `http://127.0.0.1:8765/api/health` should return a JSON health response. A 502 in History means the Vite proxy cannot reach that API. Starting the React dev server alone does not start the API.
+- P1–P4 là bốn điều kiện trên pytest. Xem [phiếu review](docs/pilot/manual-evaluation-v0.1.md) và [so sánh ba bên](docs/pilot/br-comparison-v0.1.md).
+- P5–P8 là hai cặp Flask và SQLFluff. Xem [bảng cùng dẫn chứng](docs/pilot/br-protocol-v0.2.md).
+- Thêm `--preflight-only` để kiểm tra bundle và prompt. Thêm `--checker-output <file-mới.json>` để lưu kết quả kèm lý do. CLI chỉ ghi vào file mới.
+- `scripts/run_semantic_bundle.py` là lệnh **có thể gửi log tới API và tính phí**. Dùng `--dry-run` khi chỉ cần tạo prompt.
 
-For the pilot video: open **Experiment History** → **Pilot pair 001** → compare Overview → click Control/Treatment phases → open linked trajectory messages → filter Skill Adherence and open evidence → inspect system message `[0]` and Artifacts. New Experiment shows the retained pilot configuration as a review flow; opening that pilot does not launch another run. The separate local launch adapter currently supports one No Skill run at a time; Fixed Skill launch and new paired runs are disabled in the UI.
+## Cài và kiểm tra
 
-The pilot reader is read-only over `artifacts/pilot/pair_001_retry1/`; manual phase and instruction annotations are stored separately in `src/pilot/annotations/pair_001_retry1.json`. They are explicitly preliminary, and Control instruction adherence has not been assessed. Artifact JSON/text downloads are redacted by the API. The retained skill ZIP is available as-is.
-
-### Streamlit console
-
-The Streamlit console provides a read-only view of the pinned skill inventory and a two-stage runner for the curated
-SWE-bench tasks. Stage 1 runs mini-SWE-agent and can incur model API cost. Stage 2 converts a submitted trajectory to
-a prediction, runs the local Docker evaluator, and shows the report and `test_output.txt` tail.
+Python 3.10+ với `python -m pip install -e ".[dev]"`. Sau khi cài, `python -m skill_selection <thư-mục-bundle>` và `skill-selection <thư-mục-bundle>` gọi cùng CLI offline như script trên. Các lệnh retrieval lịch sử đã chuyển vào [archive](archive/).
 
 ```powershell
-$env:MINI_SWE_AGENT_ROOT = 'D:\path\to\mini-swe-agent'
-& '.\.venv\Scripts\streamlit.exe' run app/control_panel.py
+.venv/Scripts/python.exe -m pytest -q
 ```
 
-The UI only offers tasks from `config/console/tasks.yaml`; it does not accept arbitrary shell commands. Run artifacts
-are written under the ignored `artifacts/console/` directory. See
-[`docs/registry/experiment-console.md`](docs/registry/experiment-console.md) for the state model and safety limits.
+Bản clone chỉ có code chưa đủ để tái tạo toàn bộ pilot. Git bỏ qua `artifacts/` và `data/`. Một số test cần snapshot, cấu hình và log cục bộ. Test AgentRx cần checkout `vendor/AgentRx` khớp [source lock](config/agentrx_source_lock.json). Bốn log gốc P5–P8 nằm ngoài repo, xem [hướng dẫn trích xuất](docs/pilot/br-protocol-v0.2.md).
 
-## Giao diện Explorer (bộ GR1)
+## Tìm code ở đâu?
 
-Cài một lần (Windows cmd, trong thư mục repo):
+| Công việc                                           | Vị trí                                                                                                                           |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Kiểm tra input, các câu hỏi và định nghĩa theo task | [br_protocol.py](src/skill_selection/trajectory/br_protocol.py)                                                                  |
+| Xác định hành động và đọc output                    | [canonical.py](src/skill_selection/trajectory/canonical.py), [evidence.py](src/skill_selection/trajectory/evidence.py)           |
+| Chấm bằng luật                                      | [br_checker.py](src/skill_selection/trajectory/br_checker.py), [br_scenarios.py](src/skill_selection/trajectory/br_scenarios.py) |
+| Tạo prompt và kiểm tra phản hồi                     | [semantic.py](src/skill_selection/trajectory/semantic.py)                                                                        |
+| Runner, skill đóng băng và annotation               | [src/pilot](src/pilot/)                                                                                                          |
+| Quản lý nguồn skill                                 | [registry](src/skill_selection/registry/), [cấu hình](config/registry/)                                                          |
 
-```bat
-python -m venv .venv
-.venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -e ".[dev,embed,app]"
-```
+## Giao diện
 
-Tính sẵn (lần đầu tải Qwen3-Embedding-0.6B khoảng 1.2 GB; các lần sau chạy offline, không gọi API):
-
-```bat
-python -m skill_selection index gr1
-python -m skill_selection select gr1 --seed 0 --ram-mode fixed:8192 --os windows --k 3
-streamlit run app/explorer.py
-```
-
-Ba khu vực: nhiệm vụ (kèm trạng thái cổng kiểm định), thư viện skill (tìm kiếm, xem SKILL.md), kết quả chọn
-(hạng, điểm cosine, bị loại ở tầng 1 và lý do, 3 skill được chọn). Giao diện chỉ đọc
-`artifacts/explorer/skill_index.json` và `selection_cache.json`; `select` chạy lại cho tệp giống hệt từng byte.
-
-## Kết quả baseline (SkillRet test, %)
-
-| Phiên bản | Selector                | NDCG@10 | Recall@10 | Completeness@10 |
-| --------- | ----------------------- | ------: | --------: | --------------: |
-| v1.0      | BM25 (bài báo, Table 3) |   48.86 |     56.55 |           41.09 |
-| v1.0      | BM25 (repo này)         |   48.86 |     56.55 |           41.08 |
-| v1.1      | BM25 (repo này)         |   51.69 |     59.41 |           44.56 |
-| v1.1      | Random                  |    0.12 |      0.20 |            0.09 |
+- React cần các dependency của `frontend/`. Chạy `powershell -ExecutionPolicy Bypass -File .\scripts\start_console_ui.ps1`. Mở URL Vite in ra, API cục bộ ở `127.0.0.1:8765`. Trong Experiment History, chọn Pilot pair 001 để xem log và annotation. Các tab lịch sử dùng dữ liệu pilot cũ.
+- Streamlit cần extra `app`. Chạy `streamlit run app/control_panel.py` để xem Registry và SWE-bench. Launch agent có thể phát sinh chi phí, evaluator cần Docker. Xem [tài liệu console](docs/registry/experiment-console.md).

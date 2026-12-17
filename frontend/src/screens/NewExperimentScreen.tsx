@@ -25,10 +25,10 @@ export function NewExperimentScreen() {
     </nav>
     <div className="configuration-heading"><span>Bước {configurationStep} / 3</span><h2>{steps[configurationStep - 1]}</h2><p>{configurationStep === 1 ? 'Đặt tên và chọn task cần đánh giá.' : configurationStep === 2 ? 'Chọn agent, model và kết nối API.' : 'Chọn điều kiện skill và ngân sách cho mỗi run.'}</p></div>
     {configurationStep === 1 && <>
-      <div className="experiment-name-row">
+      {/* <div className="experiment-name-row">
         <label>Tên experiment <span aria-hidden="true">*</span><input value={draft.name} readOnly={retainedPilot} onChange={(event) => updateDraft('name', event.target.value)} aria-invalid={Boolean(errors.name)} />{errors.name && <span className="field-error">{errors.name}</span>}</label>
         <label>Mục tiêu nghiên cứu<textarea value={draft.objective} readOnly={retainedPilot} onChange={(event) => updateDraft('objective', event.target.value)} rows={2} /></label>
-      </div>
+      </div> */}
 
       <fieldset>
         <legend>Thiết lập benchmark</legend>
