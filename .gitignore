@@ -6,7 +6,7 @@ __pycache__/
 .venv/
 venv/
 
-# Downloaded and derived data: regenerate with `skill-selection download ...`
+# Local datasets and generated registry profiles
 data/raw/
 data/processed/
 
@@ -16,7 +16,15 @@ artifacts/
 # Secrets
 .env
 .env.*
-docs
+/docs/*
+!/docs/pilot/
+!/docs/RESEARCH_SCOPE.md
+!/docs/registry/
+# Keep previously local reports and generated historical documents out of Git.
+/archive/docs/reports/
+/archive/docs/worklog/*
+!/archive/docs/worklog/2026-10-22.md
+!/archive/docs/worklog/2026-10-23.md
 
 # Editors
 .vscode/

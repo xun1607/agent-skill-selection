@@ -1,0 +1,17 @@
+{
+  "commit": "b739a8af570e10a95898f2bdf6cec97467fa6c12",
+  "source": "data\\raw\\skill_sources\\obra-superpowers\\b739a8af570e10a95898f2bdf6cec97467fa6c12\\repository\\skills\\test-driven-development",
+  "package_path": "src\\pilot\\skills\\test-driven-development",
+  "files": [
+    {
+      "path": "SKILL.md",
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d"
+    },
+    {
+      "path": "writing-good-tests.md",
+      "sha256": "51471c853306ff92ca8bb41dcaea05f31c0e46b03651f8f3c99754b7172f4ae1"
+    }
+  ],
+  "package_sha256": "e443f60322f4ef9e564f1eb71761609bfceaf154a4fac0298e95a267161512c5",
+  "source_provenance": "SOURCE.json and config/registry/sources.lock.json; extracted archive, not standalone git checkout"
+}

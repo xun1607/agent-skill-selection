@@ -1,0 +1,29 @@
+{
+  "package": "harbor",
+  "version": "0.25.0",
+  "pip_requirement": "harbor==0.25.0",
+  "source_repo": "https://github.com/harbor-framework/harbor",
+  "source_tag": "v0.25.0",
+  "source_commit": "fdba28fc411e47e8765420a1a063b4918fce3def",
+  "installed": false,
+  "task_id": "sympy__sympy-20590",
+  "task_dataset_revision": null,
+  "task_image_digest": null,
+  "runtime_status": "BLOCKED_NO_DOCKER_DAEMON",
+  "model_api_calls": 0,
+  "agent_executions": 0,
+  "grading_controls_executed": 0,
+  "requires_python": ">=3.12",
+  "distribution_files": [
+    {
+      "filename": "harbor-0.25.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/90/72/2ead84b6d43e4737682dd489b107be9d828bf5ae4869d0d4f2aa72243149/harbor-0.25.0-py3-none-any.whl",
+      "sha256": "51923ac567fc57b03279e93468b105f689628bcac2cd3d541d4e44aa5c0ec309"
+    },
+    {
+      "filename": "harbor-0.25.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/b5/8f/624ed4b2763565d50c78e9278d2800037c9147d56ee977d3b8ed6c5b81b1/harbor-0.25.0.tar.gz",
+      "sha256": "a66543a223539cd853889ee0eea77d15a3e5222963418a87c0f079b63dadb4b2"
+    }
+  ]
+}

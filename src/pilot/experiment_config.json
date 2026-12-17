@@ -1,0 +1,91 @@
+{
+  "schema_version": "pilot-design-v1",
+  "status": "pair_001_retry1_complete",
+  "purpose": "One controlled pair for manual trajectory analysis",
+  "task": {
+    "dataset": "SWE-bench/SWE-bench_Verified",
+    "split": "test",
+    "instance_id": "pytest-dev__pytest-7236",
+    "base_commit": "c98bc4cd3d687fe9b392d8eecd905627191d4f06",
+    "runner_dataset_snapshot": {
+      "revision": "78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "path_relative_to_home": ".cache/huggingface/hub/datasets--SWE-bench--SWE-bench_Verified/snapshots/78f471bf655a3137b2e8a75af1501690ec009ec3",
+      "problem_statement_sha256": "b97f13da12adf3cd4fbc5716c51b9b721331b69908c7d76241ad351fd9496845"
+    },
+    "selection_status": "selected_controls_passed",
+    "image": {
+      "name": "docker.io/swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7236:latest",
+      "registry_index_digest": "sha256:54f89a5c1611eac42d3d7b7c03e17a43e9e70c604cd8439f45bf68102fc3ff09",
+      "linux_amd64_manifest_digest": "sha256:edcc72fd067a1b88f55fc9676cd2fa8ad6f0e624a3ae7d92eae232b7f39efadf",
+      "local_status": "sanitized_runner_preflight_passed",
+      "observed_testbed_head": "f7dfda149bb2de17b9eeeff39c0c642a5386d1f4",
+      "base_commit_object_present": true,
+      "disposable_checkout_verified": true,
+      "runner_checkout_verified": true,
+      "post_base_commit_inaccessible_after_sanitization": true
+    },
+    "selection_record": "src/pilot/instance_selection.md"
+  },
+  "model": "openai/gpt-5.4-mini",
+  "limits": {
+    "max_cost_usd_per_run": 3.0,
+    "max_iterations_per_run": 250,
+    "max_nominal_pair_cost_usd": 6.0
+  },
+  "runner_base_checkout_overlay": "src/pilot/runner_base_checkout_sanitized.yaml",
+  "evaluator_preflight": {
+    "no_patch_script": "src/pilot/preflight_no_patch_evaluator.py",
+    "gold_script": "src/pilot/preflight_gold_evaluator.py",
+    "status": "no_patch_and_gold_passed",
+    "dataset_snapshot_revision": "78f471bf655a3137b2e8a75af1501690ec009ec3"
+  },
+  "leakage_audit": "src/pilot/leakage_audit.md",
+  "behavior_checks": "src/pilot/behavior_checks.json",
+  "paired_run_plan": "src/pilot/paired_run_plan.md",
+  "control_startup_incident": "src/pilot/control_startup_incident.md",
+  "pilot_report": "src/pilot/pair_001_report.md",
+  "completed_artifacts": "artifacts/pilot/pair_001_retry1",
+  "source_skill_manifest": "src/pilot/skill_manifest.json",
+  "conditions": [
+    {
+      "id": "no-skill",
+      "fixed_skill_package": null
+    },
+    {
+      "id": "with-skill",
+      "fixed_skill_package": "src/pilot/skills/systematic-debugging"
+    }
+  ],
+  "injection": {
+    "runner_option": "--fixed-skill-package",
+    "runner_entrypoint": "minisweagent.run.benchmarks.swebench_single",
+    "skill_exposure": "full SKILL.md in initial system message and original package in task environment",
+    "agent_loop": "ordinary InteractiveAgent for both conditions",
+    "additional_skill_packages": [],
+    "legacy_enforced_wrapper": false
+  },
+  "paired_controls": [
+    "same task and instruction",
+    "same agent, model, runner version and environment",
+    "same time, cost and iteration budgets",
+    "same evaluation procedure",
+    "independent clean workspaces"
+  ],
+  "required_artifacts": [
+    "resolved run config",
+    "skill package snapshot and hash",
+    "initial system message or exposure evidence",
+    "raw trajectory",
+    "skill_evidence.json",
+    "submitted patch or explicit no-patch state",
+    "SWE-bench evaluator result"
+  ],
+  "known_gaps": [
+    "Current console adapter rejects fixed-skill and does not pass --fixed-skill-package",
+    "superpowers:test-driven-development and superpowers:verification-before-completion are not provisioned",
+    "Human architectural discussion cannot occur in unattended SWE-bench run",
+    "The completed pair used the pinned local snapshot and sanitized overlay; only one pair is available for interpretation",
+    "No predeclared behavioral regex checks were used; instruction catalog was coded manually with trajectory evidence",
+    "The $3 per-arm cost limit is nominal because the final model call can exceed it"
+  ]
+}

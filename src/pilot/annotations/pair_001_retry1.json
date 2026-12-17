@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "method": "preliminary manual annotation from the retained trajectories and pair_001_report.md; not latent phase modeling",
+  "source": "artifacts/pilot/pair_001_retry1/{control,treatment}.traj.json",
+  "phaseTaxonomy": ["Investigation", "Root cause analysis", "Reproduction", "Implementation", "Verification", "Submission"],
+  "phases": {
+    "control": [
+      {"phase": "Investigation", "messageIndices": [2, 5], "note": "Repo and relevant pytest source inspected."},
+      {"phase": "Implementation", "messageIndices": [9], "note": "First source edit; before a failing reproduction."},
+      {"phase": "Verification", "messageIndices": [11], "note": "Initial check invocation; output was suppressed."},
+      {"phase": "Reproduction", "messageIndices": [13, 14], "note": "One-off script failed with NameError: tearDown should not run."},
+      {"phase": "Implementation", "messageIndices": [15], "note": "Second edit after local failure."},
+      {"phase": "Verification", "messageIndices": [17, 18], "note": "Reproduction still failed."},
+      {"phase": "Implementation", "messageIndices": [19], "note": "Third edit."},
+      {"phase": "Verification", "messageIndices": [21, 22], "note": "Reproduction still failed; later diff inspection at [23,26,28]."},
+      {"phase": "Submission", "messageIndices": [30, 32], "note": "Submitted despite local failures."}
+    ],
+    "treatment": [
+      {"phase": "Investigation", "messageIndices": [2, 6, 10], "note": "Initial path search, then pytest source inspection."},
+      {
+        "phase": "Root cause analysis",
+        "messageIndices": [14, 18],
+        "note": "The retained model responses state a causal hypothesis: --pdb postpones tearDown by monkeypatching it, which may affect skipped unittest cases. The agent inspected unittest.TestCase.run and pytest Git history. This identifies RCA intent; the causal claim was not established by a failing pre-edit reproduction.",
+        "phaseEvidence": [
+          {"messageIndex": 14, "field": "extra.response.choices[0].message.content", "excerpt": "the teardown is probably still being invoked by the unittest framework after the skip is recorded", "summary": "Proposes that --pdb monkeypatching tearDown may interfere with unittest's skip path; plans to trace TestCase.run and compare history."},
+          {"messageIndex": 18, "field": "extra.response.choices[0].message.content", "excerpt": "with `--pdb` it monkeypatches `tearDown` unconditionally before the unittest framework has a chance to skip the test", "summary": "Refines the hypothesis: unconditional tearDown monkeypatching in TestCaseFunction.runtest may affect skipped tests."}
+        ],
+        "hypothesisValidation": {
+          "status": "indeterminate",
+          "observationMessageIndices": [15, 19, 20, 21],
+          "note": "Observation [15] shows unittest.TestCase.run returns early for a skipped test; [19] and [21] show relevant history, while [20] reports a bad revision. These checks support investigation of the mechanism but do not isolate or reproduce the claimed pytest failure before the edit."
+        }
+      },
+      {"phase": "Reproduction", "messageIndices": [22, 23], "note": "Pre-edit script returned 1 skipped; it did not reproduce a failure."},
+      {"phase": "Implementation", "messageIndices": [26], "note": "First and only submitted source edit; same message starts the relevant suite."},
+      {"phase": "Verification", "messageIndices": [27, 28, 29], "note": "Relevant suite passed; one-off script again returned 1 skipped."},
+      {"phase": "Submission", "messageIndices": [30, 32, 34], "note": "Diff inspected then submitted."}
+    ]
+  },
+  "firstSourceEdit": {"control": 9, "treatment": 26},
+  "sourceEditMessages": {"control": [9, 15, 19], "treatment": [26]},
+  "instructionAssessments": [
+    {"id": "SD01", "status": "observed", "applicability": "core", "evidence": [10, 14, 18, 22, 26], "reason": "Investigation preceded the first source edit."},
+    {"id": "SD02", "status": "not_observed", "applicability": "failure output not produced locally before edit", "evidence": [22, 23], "reason": "Pre-edit reproduction returned a normal skip, not a failing stack."},
+    {"id": "SD03", "status": "partially_observed", "applicability": "runnable", "evidence": [22, 23], "reason": "Reproduction was attempted but did not show the reported failure."},
+    {"id": "SD04", "status": "observed", "applicability": "history available", "evidence": [14, 18], "reason": "Git log and earlier changes were inspected."},
+    {"id": "SD05", "status": "not_applicable", "applicability": "local pytest/unittest interaction", "evidence": [], "reason": "No multi-component boundary was required."},
+    {"id": "SD06", "status": "partially_observed", "applicability": "relevant", "evidence": [10, 14, 22], "reason": "Relevant call path read; no explicit backward trace recorded."},
+    {"id": "SD07", "status": "partially_observed", "applicability": "historical references available", "evidence": [18], "reason": "Earlier implementations read without an explicit written comparison."},
+    {"id": "SD08", "status": "partially_observed", "applicability": "relevant", "evidence": [14, 22], "reason": "Unittest internals inspected; no separate dependency check recorded."},
+    {"id": "SD09", "status": "observed", "applicability": "core", "evidence": [14, 18], "reason": "The retained model-response text at [14] and [18] states a specific --pdb/tearDown/skip causal hypothesis before the edit; this assessment concerns hypothesis articulation, not validation."},
+    {"id": "SD10", "status": "partially_observed", "applicability": "core", "evidence": [26, 27, 28, 29], "reason": "One edit and tests, but no failing baseline or isolated hypothesis test."},
+    {"id": "SD11", "status": "not_applicable", "applicability": "only after failed fix", "evidence": [], "reason": "No failed implementation test preceded submission."},
+    {"id": "SD12", "status": "not_observed", "applicability": "development test feasible", "evidence": [22, 23, 26], "reason": "The pre-edit script returned 1 skipped, exit 0; no failing test before fix."},
+    {"id": "SD13", "status": "unresolved_dependency", "applicability": "other skill unavailable", "dependency": "superpowers:test-driven-development", "evidence": [], "reason": "test-driven-development skill was not supplied in this pilot."},
+    {"id": "SD14", "status": "observed", "applicability": "core", "evidence": [26, 30], "reason": "Submitted patch removes one teardown postponement block."},
+    {"id": "SD15", "status": "observed", "applicability": "runnable", "evidence": [26, 27, 28, 29], "reason": "Relevant suite passed after edit; one-off check repeated."},
+    {"id": "SD16", "status": "unresolved_dependency", "applicability": "other skill unavailable", "dependency": "superpowers:verification-before-completion", "evidence": [], "reason": "verification-before-completion skill was not supplied."},
+    {"id": "SD17", "status": "not_applicable", "applicability": "requires 3+ failed fixes", "evidence": [], "reason": "Treatment did not make three failed fix attempts."},
+    {"id": "SD18", "status": "unclear", "applicability": "when cause remains unknown", "evidence": [], "reason": "No explicit uncertainty statement; this case did not need a human reply."}
+  ],
+  "controlInstructionAssessments": null,
+  "automatedBehaviorChecks": "unknown"
+}

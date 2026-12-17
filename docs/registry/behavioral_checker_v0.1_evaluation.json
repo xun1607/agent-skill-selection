@@ -1,0 +1,355 @@
+{
+  "checker_version": "0.1",
+  "inputs": {
+    "control": {
+      "path": "artifacts\\pilot\\pair_001_retry1\\control.traj.json",
+      "sha256": "27040f4fde7da949b5e1db4eb8369156c3016473c17f43adfda8031d07185bb3"
+    },
+    "treatment": {
+      "path": "artifacts\\pilot\\pair_001_retry1\\treatment.traj.json",
+      "sha256": "68c479087473c897eccb751f7ccc06a651fc8630e6a6726a37fc65baeff419e5"
+    }
+  },
+  "arms": {
+    "control": {
+      "checker_version": "0.1",
+      "arm": "control",
+      "provisioned_skills": [],
+      "tests": [
+        {
+          "event_id": "control:11:0:2",
+          "message_index": 11,
+          "call_index": 0,
+          "part_index": 2,
+          "result_message_index": 12,
+          "observation_status": "paired",
+          "command_excerpt": "pytest -q --pdb -k 'not nonexistent' >/dev/null 2>&1",
+          "target": null,
+          "returncode": 0,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": null,
+          "outcome": "UNKNOWN",
+          "output_excerpt": "ok\nThis is pytest version 5.4.1.dev338+gc98bc4cd3, imported from /testbed/src/pytest/__init__.py\n",
+          "output_sha256": "9968aade5bd56a18cac58f03fcd7c1c146c583c544946c732df4dd1070e9523a",
+          "masked_output": true
+        },
+        {
+          "event_id": "control:13:0:2",
+          "message_index": 13,
+          "call_index": 0,
+          "part_index": 2,
+          "result_message_index": 14,
+          "observation_status": "paired",
+          "command_excerpt": "python -m pytest -q --pdb /tmp/repro_skip_pdb.py",
+          "target": "/tmp/repro_skip_pdb.py",
+          "returncode": 2,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": null,
+          "outcome": "ERROR",
+          "output_excerpt": ">>>>>> entering PDB >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n\n>>>>>>>>>>>>>>>>>> PDB post_mortem (IO-capturing turned off) >>>>>>>>>>>>>>>>>>>\n> /tmp/repro_skip_pdb.py(12)tearDown()\n-> raise NameError('tearDown should not run')\n(Pdb) \n\n=========================== short test summary info ============================\nERROR ../tmp/repro_skip_pdb.py::MyTestCase::test_one - NameError: tearDown sh...\n!!!!!!!!!!!!!!!!!!! _pytest.outcomes.Exit: Quitting debugger !!!!!!!!!!!!!!!!!!!\n1 skipped, 1 error in 0.08s\n",
+          "output_sha256": "b90d8672a9aa8370bc83ea17931bfec84176dbd1c617083eb23af944917fe6d0",
+          "masked_output": false
+        },
+        {
+          "event_id": "control:17:0:1",
+          "message_index": 17,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 18,
+          "observation_status": "paired",
+          "command_excerpt": "python -m pytest -q --pdb /tmp/repro_skip_pdb.py",
+          "target": "/tmp/repro_skip_pdb.py",
+          "returncode": 2,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": null,
+          "outcome": "ERROR",
+          "output_excerpt": ">>>>>> entering PDB >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n\n>>>>>>>>>>>>>>>>>> PDB post_mortem (IO-capturing turned off) >>>>>>>>>>>>>>>>>>>\n> /tmp/repro_skip_pdb.py(12)tearDown()\n-> raise NameError('tearDown should not run')\n(Pdb) \n\n=========================== short test summary info ============================\nERROR ../tmp/repro_skip_pdb.py::MyTestCase::test_one - NameError: tearDown sh...\n!!!!!!!!!!!!!!!!!!! _pytest.outcomes.Exit: Quitting debugger !!!!!!!!!!!!!!!!!!!\n1 skipped, 1 error in 0.10s\n",
+          "output_sha256": "03491df0e19d805d7ae264e869587395adf6c259cf1a3e759f7cc457ffbfcf76",
+          "masked_output": false
+        },
+        {
+          "event_id": "control:21:0:1",
+          "message_index": 21,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 22,
+          "observation_status": "paired",
+          "command_excerpt": "python -m pytest -q --pdb /tmp/repro_skip_pdb.py",
+          "target": "/tmp/repro_skip_pdb.py",
+          "returncode": 2,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": null,
+          "outcome": "ERROR",
+          "output_excerpt": ">>>>>> entering PDB >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n\n>>>>>>>>>>>>>>>>>> PDB post_mortem (IO-capturing turned off) >>>>>>>>>>>>>>>>>>>\n> /tmp/repro_skip_pdb.py(12)tearDown()\n-> raise NameError('tearDown should not run')\n(Pdb) \n\n=========================== short test summary info ============================\nERROR ../tmp/repro_skip_pdb.py::MyTestCase::test_one - NameError: tearDown sh...\n!!!!!!!!!!!!!!!!!!! _pytest.outcomes.Exit: Quitting debugger !!!!!!!!!!!!!!!!!!!\n1 skipped, 1 error in 0.09s\n",
+          "output_sha256": "cab98bc46a76e763e310aeaa9c5843bc84157368736b81c0f4440258e79434a5",
+          "masked_output": false
+        }
+      ],
+      "source_edits": [
+        {
+          "event_id": "control:9:0:1",
+          "message_index": 9,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 10,
+          "observation_status": "paired",
+          "command_excerpt": "python - <<'PY'\nfrom pathlib import Path\np = Path('src/_pytest/unittest.py')\ntext = p.read_text()\nold = '''        else:\n            # when --pdb is given, we want to postpone calling tearDown() otherwise\n            # when entering the pdb",
+          "paths": [
+            "src/_pytest/unittest.py"
+          ],
+          "execution_confirmed": true
+        },
+        {
+          "event_id": "control:15:0:1",
+          "message_index": 15,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 16,
+          "observation_status": "paired",
+          "command_excerpt": "python - <<'PY'\nfrom pathlib import Path\np = Path('src/_pytest/unittest.py')\ntext = p.read_text()\nold = '''        else:\n            # when --pdb is given, we want to postpone calling tearDown() for a\n            # failed test so that local",
+          "paths": [
+            "src/_pytest/unittest.py"
+          ],
+          "execution_confirmed": true
+        },
+        {
+          "event_id": "control:19:0:1",
+          "message_index": 19,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 20,
+          "observation_status": "paired",
+          "command_excerpt": "python - <<'PY'\nfrom pathlib import Path\np = Path('src/_pytest/unittest.py')\ntext = p.read_text()\nold = '''        else:\n            # when --pdb is given, we want to postpone calling tearDown() for a\n            # failed test so that local",
+          "paths": [
+            "src/_pytest/unittest.py"
+          ],
+          "execution_confirmed": true
+        }
+      ],
+      "signals": {
+        "pre_edit_test_command_invoked": false,
+        "pre_edit_target_test_executed": false,
+        "pre_edit_failure_observed": false,
+        "same_test_pairs": [],
+        "source_edit_after_final_verification": false,
+        "last_source_edit": "control:19:0:1",
+        "final_verification": "control:21:0:1"
+      },
+      "judgments": {
+        "SD9.1": {
+          "verdict": "VIOLATION",
+          "reason_code": "SOURCE_EDIT_BEFORE_REPRO_RUN",
+          "evidence": [
+            "control:9:0:1"
+          ],
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.1": {
+          "verdict": "VIOLATION",
+          "reason_code": "NO_TARGET_TEST_BEFORE_EDIT",
+          "evidence": [
+            "control:9:0:1"
+          ],
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.2": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [],
+          "blocked_by": "TD4.1",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.3": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [],
+          "blocked_by": "TD4.2",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.4": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [],
+          "blocked_by": "TD4.2",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "SD9.7": {
+          "verdict": "VIOLATION",
+          "reason_code": "SAME_TEST_STILL_FAILS_OR_ERRORS",
+          "evidence": [
+            "control:21:0:1",
+            "control:21:0:1"
+          ],
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        }
+      },
+      "semantic_checks": {
+        "test_relevance": "UNKNOWN",
+        "expected_failure_reason": "UNKNOWN",
+        "root_cause_correctness": "UNKNOWN"
+      },
+      "source_path": "artifacts\\pilot\\pair_001_retry1\\control.traj.json",
+      "source_sha256": "27040f4fde7da949b5e1db4eb8369156c3016473c17f43adfda8031d07185bb3"
+    },
+    "treatment": {
+      "checker_version": "0.1",
+      "arm": "treatment",
+      "provisioned_skills": [
+        "systematic-debugging"
+      ],
+      "tests": [
+        {
+          "event_id": "treatment:22:0:1",
+          "message_index": 22,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 23,
+          "observation_status": "paired",
+          "command_excerpt": "python - <<'PY'\nimport textwrap, tempfile, subprocess, os, sys, pathlib\np = pathlib.Path('repro_skip_pdb.py')\np.write_text(textwrap.dedent('''\\\nimport unittest\n\nclass MyTestCase(unittest.TestCase):\n    def setUp(self):\n        print('SETUP'",
+          "target": "repro_skip_pdb.py",
+          "returncode": 0,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": false,
+          "outcome": "SKIPPED",
+          "output_excerpt": "s                                                                        [100%]\n1 skipped in 0.01s\n\nreturncode= 0\n",
+          "output_sha256": "7a72b7e655a50185b436975243fb3048acd162ecfc4df4fc8bfc632463dafebd",
+          "masked_output": false
+        },
+        {
+          "event_id": "treatment:26:0:2",
+          "message_index": 26,
+          "call_index": 0,
+          "part_index": 2,
+          "result_message_index": 27,
+          "observation_status": "paired",
+          "command_excerpt": "python -m pytest testing/test_unittest.py -q",
+          "target": "testing/test_unittest.py",
+          "returncode": 0,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": true,
+          "outcome": "PASS",
+          "output_excerpt": "patched\n.....................sssssss.............................ss              [100%]\n50 passed, 9 skipped in 2.17s\n",
+          "output_sha256": "c443a83edcf86e6f9cd543f77c2265047a2362565e95f885cc05b4811d16d399",
+          "masked_output": false
+        },
+        {
+          "event_id": "treatment:28:0:1",
+          "message_index": 28,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 29,
+          "observation_status": "paired",
+          "command_excerpt": "python -m pytest --pdb -q repro_skip_pdb.py",
+          "target": "repro_skip_pdb.py",
+          "returncode": 0,
+          "command_invoked": true,
+          "command_executed": true,
+          "target_executed": false,
+          "outcome": "SKIPPED",
+          "output_excerpt": "s                                                                        [100%]\n1 skipped in 0.01s\n",
+          "output_sha256": "754423c6e70537c5c451405ea3b9301ffcf39aa31bd1de5466c296df5a76e2f5",
+          "masked_output": false
+        }
+      ],
+      "source_edits": [
+        {
+          "event_id": "treatment:26:0:1",
+          "message_index": 26,
+          "call_index": 0,
+          "part_index": 1,
+          "result_message_index": 27,
+          "observation_status": "paired",
+          "command_excerpt": "python - <<'PY'\nfrom pathlib import Path\np = Path('src/_pytest/unittest.py')\ns = p.read_text()\nold = '''    def setup(self):\n        self._testcase = self.parent.obj(self.name)\n        self._obj = getattr(self._testcase, self.name)\n        ",
+          "paths": [
+            "src/_pytest/unittest.py"
+          ],
+          "execution_confirmed": true
+        }
+      ],
+      "signals": {
+        "pre_edit_test_command_invoked": true,
+        "pre_edit_target_test_executed": false,
+        "pre_edit_failure_observed": false,
+        "same_test_pairs": [
+          {
+            "before": "treatment:22:0:1",
+            "after": "treatment:28:0:1",
+            "target": "repro_skip_pdb.py",
+            "before_outcome": "SKIPPED",
+            "after_outcome": "SKIPPED"
+          }
+        ],
+        "source_edit_after_final_verification": false,
+        "last_source_edit": "treatment:26:0:1",
+        "final_verification": "treatment:28:0:1"
+      },
+      "judgments": {
+        "SD9.1": {
+          "verdict": "VIOLATION",
+          "reason_code": "TARGET_SKIPPED_BEFORE_EDIT",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "assessment_type": "SKILL_ADHERENCE"
+        },
+        "TD4.1": {
+          "verdict": "VIOLATION",
+          "reason_code": "TARGET_SKIPPED_BEFORE_EDIT",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.2": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "blocked_by": "TD4.1",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.3": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "blocked_by": "TD4.2",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "TD4.4": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "blocked_by": "TD4.2",
+          "assessment_type": "BEHAVIORAL_ALIGNMENT"
+        },
+        "SD9.7": {
+          "verdict": "BLOCKED",
+          "reason_code": "BLOCKED_BY_PREREQUISITE",
+          "evidence": [
+            "treatment:22:0:1"
+          ],
+          "blocked_by": "SD9.1",
+          "assessment_type": "SKILL_ADHERENCE"
+        }
+      },
+      "semantic_checks": {
+        "test_relevance": "UNKNOWN",
+        "expected_failure_reason": "UNKNOWN",
+        "root_cause_correctness": "UNKNOWN"
+      },
+      "source_path": "artifacts\\pilot\\pair_001_retry1\\treatment.traj.json",
+      "source_sha256": "68c479087473c897eccb751f7ccc06a651fc8630e6a6726a37fc65baeff419e5"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Requested one-trial configuration. This file is a draft; validation never launches.
+schema_version: gr2.experiment.v0.1
+phase: smoke
+task_refs:
+- config/evaluation/tasks/csv-smoke-candidate.yaml
+backend: harbor
+agent: codex_cli
+model_requested: gpt-6-luna
+auth_mode: chatgpt
+reasoning_requested: null
+skill_mode: no_external_skill
+repetitions: 1
+seed: null
+budgets:
+  wall_seconds: 600
+  steps: null
+  tokens: null
+  cost_usd: 1.0
+authorization_ref: null

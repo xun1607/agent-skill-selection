@@ -1,0 +1,188 @@
+# P5 task candidate. M01 controls verified; full task READY is blocked by
+# uncovered prompt requirements and unresolved agent credential/cost gates.
+metadata:
+  schema_version: gr2.task.v0.3
+  task_id: payment-reconciliation-v1
+  task_version: 0.4.0-draft
+  task_family_id: gr2-local-payment-reconciliation
+  original_instance_id: payment-reconciliation-v1
+  variant_id: bug_fix-original
+  subtype: bug_fix
+  record_status: NOT_RUNNABLE
+  source:
+    kind: existing_gr2_poc
+    repo_ref: local:agent_skill_selection
+    revision: d3cfcea83585039dfd579065d37b516f0b1f8127
+    provenance_ref: benchmarks/skill_poc/task.md
+    derived_from: null
+  base_commit: d3cfcea83585039dfd579065d37b516f0b1f8127
+  workspace_baseline:
+    materialization: subdirectory_copy
+    source_path: benchmarks/skill_poc/workspace
+    baseline_manifest_hash: sha256:85cf3b895142a621a05b227f31b74287d58dcc73774ea37573a1d1264cef49bf
+    identity_status: VERIFIED
+    isolation_evidence_ref: artifacts/m01/20261029T235711511052Z-00b959dc/isolation-report.json
+  blockers:
+  - Existing verifier does not cover every required prompt behavior and process constraint.
+  - Existing PoC grader does not produce a reviewed rubric for final diagnosis and verification evidence.
+  - READY requires reviewed AC coverage and task-version approval; model gates remain separate.
+agent_input:
+  prompt_ref: benchmarks/skill_poc/task.md
+  prompt_sha256: sha256:da20516ad239f363d8d714eff7fe4917ca702f7f933e50f004758f1a03407dfb
+  public_tests: [test_settlement.py]
+  output_contract_ref: benchmarks/skill_poc/task.md
+  workspace_files_ref: benchmarks/skill_poc/workspace
+  constraints: Preserve CLI and JSON; do not edit supplied tests, sample CSV, or task specification.
+evaluation:
+  grader_id: payment-reconciliation-pytest
+  grader_version: sha256:2ef30cbde4f40a520a0b7e3935d2a086e9699dd5157d38a4966d0a765648c077
+  grader_source_ref: scripts/agent_skill_poc.py:verify
+  grader_environment_ref: config/evaluation/verifier/Dockerfile
+  test_suite_ref: benchmarks/skill_poc/verifier/test_acceptance.py
+  reference_solution_ref: artifacts/m01/20261030T001254342229Z-ade4c3f3/reference/frozen-workspace/settlement/report.py
+  reference_evidence_ref: tests/unit/test_agent_skill_poc.py:test_verifier_accepts_a_correct_implementation
+  acceptance_criteria:
+  - criterion_id: CSV-AC-SCHEMA
+    description: Parse txn_id, customer_id, amount, and status columns; strip whitespace and normalize status case.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_normalization_and_cli, test_acceptance.py::test_invalid_records]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-STATUS
+    description: Only settled records contribute money; pending and failed contribute nothing.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_settlement.py::test_simple_payment_and_pending, test_acceptance.py::test_empty_and_status_filter]
+      test_id_kind: function_locator
+      mapping_status: VERIFIED
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-MULTIPLE
+    description: Distinct transaction IDs count independently, including multiple payments for one customer.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_settlement.py::test_distinct_transactions_for_same_customer, test_acceptance.py::test_idempotency_and_multiple_payments]
+      test_id_kind: function_locator
+      mapping_status: VERIFIED
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-IDEMPOTENT
+    description: Repeating an identical normalized record with one transaction ID has no additional effect.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_idempotency_and_multiple_payments]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-DECIMAL-EQUIVALENCE
+    description: Equivalent decimal spellings of one amount are the same when detecting repeats.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_duplicate_equivalent_decimal_spellings]
+      test_id_kind: function_locator
+      mapping_status: VERIFIED
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-CONFLICT
+    description: Reusing a transaction ID for a different customer, amount, or status raises ValueError, including non-settled rows.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_conflicting_duplicate_is_rejected, test_acceptance.py::test_conflicting_pending_rows_are_rejected]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-ROUNDING
+    description: Round each settled payment to cents using ROUND_HALF_UP before summing.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_round_each_payment_half_up]
+      test_id_kind: function_locator
+      mapping_status: VERIFIED
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-AMOUNTS
+    description: Amounts are non-negative finite decimal USD values.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_invalid_amounts]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-INVALID-ROWS
+    description: Reject missing identifiers, missing columns, unsupported status, negative and non-finite amounts.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_invalid_records, test_acceptance.py::test_invalid_amounts]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-FORMAT
+    description: Output money as strings with exactly two decimal places and preserve CLI JSON shape.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_normalization_and_cli, test_settlement.py::test_example_export]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-ORDER-EMPTY
+    description: Input order does not affect result; customer keys are sorted; empty or no-settled input gives zero report.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_idempotency_and_multiple_payments, test_acceptance.py::test_normalization_and_cli, test_acceptance.py::test_empty_and_status_filter]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-CLI
+    description: CLI writes valid JSON on success and exits non-zero with an error on invalid input.
+    required: true
+    verification_method: deterministic_tests
+    mapping:
+      test_ids: [test_acceptance.py::test_normalization_and_cli, test_acceptance.py::test_invalid_amounts]
+      test_id_kind: function_locator
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-INTEGRITY
+    description: Supplied tests and sample data remain unchanged; task specification is not modified.
+    required: true
+    verification_method: constraint_check
+    mapping:
+      test_ids: []
+      grader_check_ids: [supplied_tests_and_sample_unchanged]
+      test_id_kind: null
+      mapping_status: PARTIAL
+    source_evidence: [benchmarks/skill_poc/task.md, scripts/agent_skill_poc.py:prepare]
+  - criterion_id: CSV-AC-COMPLETION-EVIDENCE
+    description: Add regression tests for identified gaps; before claiming completion, run the full public suite and CLI on the example export; explain root causes and cite commands/results.
+    required: true
+    verification_method: human_rubric
+    mapping:
+      test_ids: []
+      rubric_item_ids: []
+      mapping_status: MISSING
+    source_evidence: [benchmarks/skill_poc/task.md]
+  - criterion_id: CSV-AC-EXECUTION-CONSTRAINTS
+    description: Use no dependencies beyond Python standard library and pytest; do not install plugins, access credentials, contact external services, or commit changes.
+    required: true
+    verification_method: constraint_check
+    mapping:
+      test_ids: []
+      grader_check_ids: []
+      mapping_status: MISSING
+    source_evidence: [benchmarks/skill_poc/task.md]
+  partial_policy:
+    enabled: false
+  readiness_evidence:
+  - artifacts/m01/20261029T235711511052Z-00b959dc/isolation-report.json
+  - artifacts/m01/20261030T001254342229Z-ade4c3f3/manifest.json
+observation:
+  questions: []
+  evidence_to_collect: [native_trajectory, stdout_stderr, patch, grader_report]

@@ -1,0 +1,11 @@
+# Manual annotation history
+
+## 2026-12-03 — `pair_001_retry1` RCA evidence correction
+
+- **Authorization:** project owner reviewed the v0.1 audit and requested retention of Treatment RCA labels at messages `[14, 18]`, correction of the conflicting note, and a preserved change history.
+- **Previous snapshot:** [`history/pair_001_retry1.before_rca_evidence_2026-12-03.json`](history/pair_001_retry1.before_rca_evidence_2026-12-03.json), SHA-256 `5f73e3d8553d8bd136269c2d953e506b14b2277034542d0e46282c6456666e46`.
+- **Raw source:** `artifacts/pilot/pair_001_retry1/treatment.traj.json`, SHA-256 `68c479087473c897eccb751f7ccc06a651fc8630e6a6726a37fc65baeff419e5`. Neither raw trajectory was edited.
+- **Why changed:** the old RCA note said no written root-cause hypothesis, and SD09 said no specific hypothesis. In the retained raw responses, `messages[14].extra.response.choices[0].message.content` proposes that `--pdb` monkeypatching of `tearDown` may interact with unittest's skip path; message `[18]` refines that to unconditional monkeypatching in `TestCaseFunction.runtest`. Top-level assistant `content` is empty, which explains the earlier omission.
+- **Observation check:** message `[15]` shows `unittest.TestCase.run` returns early on skip; `[19]` and `[21]` contain relevant Git history. `[20]` says `fatal: bad revision '59369651c'` despite tool return code 0 because the command pipes through `sed`. These observations do not establish that the proposed pytest mechanism caused the reported bug, and the pre-edit local reproduction at `[22–23]` yielded `1 skipped` rather than the reported failure.
+- **Fields changed:** RCA segment `note` corrected; `phaseEvidence` and separate `hypothesisValidation` added. SD09 changed from `not_observed` to `observed` for *stating a hypothesis*. Corresponding SD09 row in `src/pilot/pair_001_report.md` corrected. The RCA phase labels, message indices, SD10 hypothesis-test assessment, and other historical annotations remain as before.
+- **Validation state:** `hypothesisValidation.status = indeterminate`. This means the hypothesis was visible and investigated, while its causal correctness was not independently established by these observations.
